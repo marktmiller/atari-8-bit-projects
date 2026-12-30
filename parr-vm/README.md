@@ -178,6 +178,7 @@ and is loaded into the VM. If you want to see this value, just type the register
 IP
 IP=21
 ```
+If you ask, the interactive VM tells you what the current value of IP is. In this example, the value is 21.
 
 If you want to change the IP value, type:
 
@@ -185,17 +186,20 @@ If you want to change the IP value, type:
 
 (Put the new zero-based decimal address where you see \<address\>)
 
-Same goes for the stack pointer, type "SP" by itself, hit Return:
+Even though this looks the same as when you ask for IP's value, the interactive VM understands, in this case, that you want it to
+change IP's value.
+
+The same goes for the stack pointer, type "SP" by itself, hit Return:
 ```
 SP
 SP=3
 ```
 
-and you will see its current address in the zero-based stack.
+Again, the interactive VM will give you the current address of the stack pointer in the zero-based stack.
 
-Note that program memory (the array called CODE) and stack memory (the array called STACK) are two separate address spaces.
-While IP will only refer to an address (index value) within the CODE array, SP and FP refer to the same memory area in
-STACK.
+Note that program memory (the array called CODE) and stack memory (the array called STACK) are two separate address spaces (two
+separate arrays). While IP will only refer to an address (index value) within the CODE array, SP and FP refer to addresses (index
+values) in the STACK array.
 
 Before a program is run, SP defaults to -1.
 
@@ -209,9 +213,11 @@ The default is for program tracing to be turned off. To turn tracing on, type `D
 
 If you want tracing turned off, type `NODEBUG`.
 
-The tracing output is in three sections, when the program runs: The current instruction pointer address in program
-memory, followed by ":", then a disassembly of the currently executing instruction, and its arguments (if any), and
-a horizontal readout of the stack's contents (in []'s), from the first element, to the stack pointer's current location.
+The tracing output is displayed in three sections, when your bytecode program runs: The current instruction pointer address
+in program memory, followed by ":", then a disassembly of the currently executing instruction, and its arguments (if any), and
+a horizontal readout of the stack's contents (in []'s), from the first element, to the stack pointer's current location; displayed
+left to right, with lower elements in the stack being further to the left, and the top of the stack being displayed in the furthest
+right location in the debugger output.
 
 ### A FastBasic version
 
